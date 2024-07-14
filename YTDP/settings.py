@@ -25,7 +25,7 @@ SECRET_KEY = 'e40de528-8007-48a4-a219-1b6466ab3e31'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["616e-151-31-211-200.ngrok-free.app", "localhost"]
+ALLOWED_HOSTS = ["*"]
 
 # Application references
 # https://docs.djangoproject.com/en/2.1/ref/settings/#std:setting-INSTALLED_APPS
@@ -107,7 +107,7 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_L10N = True
 USE_TZ = True
-CSRF_TRUSTED_ORIGINS = ['https://616e-151-31-211-200.ngrok-free.app']
+CSRF_TRUSTED_ORIGINS = ['*']
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/2.1/howto/static-files/
 STATIC_URL = '/static/'
