@@ -18,7 +18,6 @@ def get_name(request):
                 title = yt.title
                 length = str(timedelta(seconds=yt.length))
                 channel=yt.author
-                print(length)
                 for res in resolutions:                    
                     try:
                         
