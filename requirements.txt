@@ -1,3 +1,6 @@
 django>=3.2.14
 requests
 pytube
+gunicorn 
+boto3
+django-storages
