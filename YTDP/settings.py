@@ -111,8 +111,21 @@ USE_TZ = True
 CSRF_TRUSTED_ORIGINS = ['http://*']
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/2.1/howto/static-files/
-STATIC_URL = '/static/'
-STATIC_ROOT = posixpath.join(*(BASE_DIR.split(os.path.sep) + ['static']))
+
+MEDIA_URL = 'media/'
+
+MEDIA_ROOT = BASE_DIR / 'media'
+
+
+STATIC_URL = 'static/'
+
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
+
+# Default primary key field type
+# https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 
@@ -121,15 +134,17 @@ AWS_ACCESS_KEY_ID = 'AKIA47CRWNP2UYC7VND2'
 AWS_SECRET_ACCESS_KEY = 'gDfHrd5SrXMsCdToVAjj9EiwiqC13M7u4262kOU+'
 
 
+AWS_STORAGE_BUCKET_NAME = 'grabtube-bkt-1' # - Enter your S3 bucket name HERE
 
-AWS_STORAGE_BUCKET_NAME = 'grabtube-bkt-1'
 AWS_S3_CUSTOM_DOMAIN = '%s.s3.amazonaws.com' % AWS_STORAGE_BUCKET_NAME
+
 AWS_S3_FILE_OVERWRITE = False
 
 
 
 STORAGES = {
-    #Images    
+
+    # Media file (image) management   
     "default": {
         "BACKEND": "storages.backends.s3boto3.S3StaticStorage",
     },
