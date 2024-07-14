@@ -131,10 +131,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AWS_ACCESS_KEY_ID = 'AKIA47CRWNP2UYC7VND2 '
 AWS_SECRET_ACCESS_KEY = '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'
 AWS_STORAGE_BUCKET_NAME = 'grabtube-bkt-1'
-AWS_S3_FILE_OVERWRITE = False
-AWS_S3_REGION_NAME = 'eu-north-1'
-ASW_S3_CUSTOM_DOMAIN = f'{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com
-STATIC_URL = f'https://{AWS_S3_CUSTOM_DOMAIN}/'
+AWS_S3_CUSTOM_DOMAIN = '%s.s3.amazonaws.com' % AWS_STORAGE_BUCKET_NAME
+AWS_S3_OBJECT_PARAMETERS = {
+    'CacheControl': 'max-age=86400',
+}
+AWS_LOCATION = 'static'
+
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'YTDP/static'),
+]
+STATIC_URL = 'https://%s/%s/' % (AWS_S3_CUSTOM_DOMAIN, AWS_LOCATION)
 
 
 
