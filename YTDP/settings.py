@@ -118,7 +118,7 @@ STATIC_ROOT = posixpath.join(*(BASE_DIR.split(os.path.sep) + ['static']))
 
 #AWS
 AWS_ACCESS_KEY_ID = 'AKIA47CRWNP2UYC7VND2'
-AWS_SECRED_ACCESS_KEY = 'gDfHrd5SrXMsCdToVAjj9EiwiqC13M7u4262kOU+'
+AWS_SECRET_ACCESS_KEY = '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'
 
 
 
