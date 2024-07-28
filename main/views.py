@@ -1,3 +1,12 @@
+from pytube. innertube import _default_clients
+
+_default_clients[ "ANDROID"][ "context"]["client"]["clientVersion"] = "19.08.35"
+_default_clients["IOS"]["context"]["client"]["clientVersion"] = "19.08.35"
+_default_clients[ "ANDROID_EMBED"][ "context"][ "client"]["clientVersion"] = "19.08.35"
+_default_clients[ "IOS_EMBED"][ "context"]["client"]["clientVersion"] = "19.08.35"
+_default_clients["IOS_MUSIC"][ "context"]["client"]["clientVersion"] = "6.41"
+_default_clients[ "ANDROID_MUSIC"] = _default_clients[ "ANDROID_CREATOR" ]
+
 from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render
 import requests
@@ -26,7 +35,7 @@ def get_name(request):
                         videos[res] = (_url, stream.filesize_mb)
                     except:
                         videos[res] = "Not available for this video" 
-                    
+                    	
 
     
     
