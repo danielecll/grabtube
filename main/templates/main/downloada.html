@@ -15,8 +15,6 @@
             margin-bottom: 150px;
             font-size: 55px;
         }
-        
-        
     </style>
 </head>
 
@@ -24,7 +22,7 @@
     <a href="/" class="logo">
         <img src="{% static 'logo.png' %}">
     </a>
-    
+
     <h1 style="color: orangered; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif; font-weight: 10;">Free Youtube Downloader</h1>
     <div class="box">
         <img style="border:3px solid red" class="thumbnail" src="{{thumbnail}}" alt="Thumbnail" />
@@ -32,25 +30,33 @@
             <p style="font-size: 30px; font-family: 'Times New Roman', Times, serif; font-weight: 40">{{title}}</p>
             <p style="font-size: 22px; font-family: 'Times New Roman', Times, serif; font-weight: 40">Duration: {{length}}</p>
             <p style="font-size: 22px; font-family: 'Times New Roman', Times, serif; font-weight: 40">Channel: {{channel}}</p>
-        </div>        
+        </div>
     </div>
+
     <ul class="download">
         {% for key, value in url.items %}
         {% if value != "Not available for this video" %}
-        <li class="row"><a class="button-77" href="{{value.0}}">{{key}} - DOWNLOAD - {{value.1}}mb</a></li>
+        <li class="row">
+            <a onclick="downloadFile()" id="d" class="button-77" data-url="{{value.0}}">{{key}} - DOWNLOAD - {{value.1}}mb</a>
+        </li>
         {% else %}
-        <li class="row"><a class="button-76">{{key}} - NOT AVAILABLE</a></li>
+        <li class="row">
+            <a class="button-76">{{key}} - NOT AVAILABLE</a>
+        </li>
         {% endif %}
         {% endfor %}
     </ul>
 
 
-
-
-    
-
-     
+    <script>
+        function downloadFile() {
+            const fileUrl = document.getElementById('d').getAttribute("data-url");
+            if (fileUrl) {
+                window.location.href = `/sf/?u=${encodeURIComponent(fileUrl)}`;
+            } else {
+                alert("Please enter a file URL.");
+            }
+        }
+    </script>
 </body>
 </html>
-
-        
