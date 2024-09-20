@@ -35,6 +35,7 @@
 
     <ul class="download">
         {% for key, value in url.items %}
+        {% if value.0 != "U" %}
         {% if value.2 != "d" %}
 
         <li class="row">
@@ -45,8 +46,12 @@
             <a onclick="FFMPEG('{{value.0}}', '{{value.1}}')" id="{{key}}" class="button-77">{{key}} - DOWNLOAD</a>
         </li>
         {% endif %}
+        {% else %}
+        <li class="row">
+            <a id="{{key}}" class="button-77">{{key}} - UNAVAILABLE</a>
+        </li>
+        {% endif %}
         {% endfor %}
-
     </ul>
 
     <script>
