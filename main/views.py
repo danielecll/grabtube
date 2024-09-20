@@ -1,15 +1,13 @@
-from tempfile import NamedTemporaryFile
 from django.shortcuts import render
 import pytubefix
 from .forms import urlForm
 from pytubefix import YouTube
 from datetime import timedelta
 from ffmpy import FFmpeg
-import re
-from wsgiref.util import FileWrapper
-from django.http import HttpResponse
-import os
+from django.http import FileResponse
 from pytubefix import request as pyrequest
+from django.core.files.temp import NamedTemporaryFile
+
 
 
 proxies = {
@@ -18,67 +16,54 @@ proxies = {
 }
 
 
-def s(filename: str) -> str:
-    invalid_chars = r'[\/:*?"<>|]'
-    sanitized_filename = re.sub(invalid_chars, '', filename)
-    sanitized_filename = sanitized_filename.replace(' ', '_')
-    sanitized_filename = sanitized_filename[:20]
-    
-    return sanitized_filename
+def download_file(v, suffix, timeout=500, max_retries=10000):
+    vfile = NamedTemporaryFile(suffix=suffix)
+    try:
+        for chunk in pyrequest.stream(v, timeout, max_retries):
+            vfile.write(chunk)  
+                  
+    except:
+        for i in range(5):
+        # Some adaptive streams need to be requested with sequence numbers
+            try:
+                for chunk in pyrequest.seq_stream(v, timeout, max_retries):
+                    vfile.write(chunk)
+                break
+                
+            except IncompleteRead:
+                continue
+            
 
-def process(request):
+            
+    
+                
+    return vfile
+
+async def process(request):
     if request.method == "GET":
 
         v = request.GET.get('v')
         a = request.GET.get('a')
         
-        vn = s(v) 
-        an = s(a) 
-        try:
-            vnewfile = NamedTemporaryFile(suffix=".mp4")
-            anewfile = NamedTemporaryFile(suffix=".mp3")
-            with open(vnewfile.name, 'wb') as vfile:
-                try:
-                    for chunk in pyrequest.stream(v, 30, 5):
-                        vfile.write(chunk)
-                except:
-                    # Some adaptive streams need to be requested with sequence numbers
-                    for chunk in pyrequest.seq_stream(v, 30, 5):
-                        # reduce the (bytes) remainder by the length of the chunk.
-                        # send to the on_progress callback.
-                        vfile.write(chunk)
-                        
-
-
-            with open(anewfile.name, 'wb') as afile:
-                try:
-                    for chunk in pyrequest.stream(a, 30, 5):
-                        afile.write(chunk)
-                except:
-                    # Some adaptive streams need to be requested with sequence numbers
-                    for chunk in pyrequest.seq_stream(a, 30, 5):
-                        # reduce the (bytes) remainder by the length of the chunk.
-                        # send to the on_progress callback.
-                        afile.write(chunk)
-
-            newfile = NamedTemporaryFile(suffix=".mp4")
+        vfile = download_file(v, ".mp4")
+        afile = download_file(a, ".mp3")
             
-            ff = FFmpeg(
-                inputs={vnewfile.name: None, anewfile.name: None},
-                outputs={newfile.name: '-y -c:v copy -c:a copy'}
-            )
-            ff.run()
 
+        newfile = NamedTemporaryFile(suffix=".mp4")
+            
+        ff = FFmpeg(
+            inputs={vfile.name: None, afile.name: None},
+            outputs={newfile.name: '-y -c:v copy -c:a copy'}
+        )
+        ff.run()
 
+        response = FileResponse(newfile, as_attachment=True)
+
+        # Optional: Set the filename for the download (you can customize the file name)
+        response['Content-Disposition'] = f'attachment; filename="video.mp4"'
+
+        return response
         
-
-            file = FileWrapper(open(newfile.name, 'rb'))
-            response = HttpResponse(file, content_type='video/mp4')
-            response['Content-Disposition'] = 'attachment; filename=my_video.mp4'
-            return response
-        
-        except Exception as e:
-            raise e
 
 def get_name(request):
     if request.method == "POST":
@@ -179,3 +164,4 @@ def get_name(request):
 
     
     return render(request, "main/home.html", {"form": form})
+
