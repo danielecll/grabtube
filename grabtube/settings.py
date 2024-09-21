@@ -89,6 +89,20 @@ DATABASES = {
     }
 }
 
+CELERY_BROKER_URL = 'redis://localhost:6379/0'  # Redis URL (0 is the database index)
+
+# Redis as Celery result backend
+CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+
+# Optional: Set task serialization format
+CELERY_TASK_SERIALIZER = 'json'
+
+# Optional: Result serialization format
+CELERY_RESULT_SERIALIZER = 'json'
+
+# Optional: Timezone settings (use your timezone)
+CELERY_TIMEZONE = 'UTC'
+
 # Password validation
 # https://docs.djangoproject.com/en/2.1/ref/settings/#auth-password-validators
 AUTH_PASSWORD_VALIDATORS = [

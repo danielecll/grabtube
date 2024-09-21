@@ -1,0 +1,138 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Processing</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'favico.ico' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #3c82f6;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        p {
+            font-size: 1rem;
+            color: #666;
+        }
+        .video-link {
+            display: none;
+            padding: 0.75rem 1.5rem;
+            background-color: #3c82f6;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        .video-link:hover {
+            background-color: #2965d3;
+        }
+        .success-message {
+            display: none;
+            color: green;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Processing Your Video</h1>
+        <div class="spinner"></div>
+        <p>Please wait while your video is being generated...</p>
+        <a id="video-link" class="video-link" href="#" target="_blank">Watch Video</a>
+        <p id="success-message" class="success-message">Download completed successfully!</p>
+    </div>
+
+    <script>
+        function checkStatus() {
+            fetch("{% url 'video_status' task_id=task_id %}")
+                .then(response => {
+                    if (response.ok) {
+                        const contentType = response.headers.get('Content-Type');
+                        if (contentType && contentType.startsWith('application/json')) {
+                            return response.json();
+                        } else {
+                            return response.blob();
+                        }
+                    } else {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                })
+                .then(data => {
+                    if (data instanceof Blob) {
+                        if (data.size > 0) {
+                            const url = window.URL.createObjectURL(data);
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.download = 'video.mp4'; // Change as needed
+                            document.body.appendChild(link);
+                            link.click();
+                            link.remove();
+                            window.URL.revokeObjectURL(url);
+                            
+                            // Show success message
+                            document.querySelector('.spinner').style.display = 'none';
+                            document.getElementById('video-link').style.display = 'none';
+                            document.getElementById('success-message').style.display = 'block';
+			    document.title = "Success";
+                        } else {
+                            console.error("Received an empty Blob, file may not be ready.");
+                            setTimeout(checkStatus, 5000);
+                        }
+                    } else if (data && data.status) {
+                        console.log("File not ready, status:", data.status);
+                        setTimeout(checkStatus, 5000);
+                    } else {
+                        console.error("Unexpected response format:", data);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching file:', error);
+                });
+        }
+
+        window.onload = checkStatus;
+    </script>
+</body>
+</html>
+

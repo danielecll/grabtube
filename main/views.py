@@ -1,13 +1,17 @@
+import time
 from django.shortcuts import render
 import pytubefix
 from .forms import urlForm
 from pytubefix import YouTube
 from datetime import timedelta
-from ffmpy import FFmpeg
 from django.http import FileResponse
 from pytubefix import request as pyrequest
 from django.core.files.temp import NamedTemporaryFile
-
+from django.http import JsonResponse, HttpResponseRedirect
+from django.urls import reverse
+from .tasks import generate_video
+from django.shortcuts import render
+from celery.result import AsyncResult
 
 
 proxies = {
@@ -16,54 +20,37 @@ proxies = {
 }
 
 
-def download_file(v, suffix, timeout=500, max_retries=10000):
-    vfile = NamedTemporaryFile(suffix=suffix)
-    try:
-        for chunk in pyrequest.stream(v, timeout, max_retries):
-            vfile.write(chunk)  
-                  
-    except:
-        for i in range(5):
-        # Some adaptive streams need to be requested with sequence numbers
-            try:
-                for chunk in pyrequest.seq_stream(v, timeout, max_retries):
-                    vfile.write(chunk)
-                break
-                
-            except IncompleteRead:
-                continue
-            
-
-            
-    
-                
-    return vfile
-
-async def process(request):
+def process(request):
     if request.method == "GET":
 
         v = request.GET.get('v')
         a = request.GET.get('a')
         
-        vfile = download_file(v, ".mp4")
-        afile = download_file(a, ".mp3")
+
+        task = generate_video.delay(v, a)
+
+        return HttpResponseRedirect(reverse('processing', args=[task.id]))
             
 
-        newfile = NamedTemporaryFile(suffix=".mp4")
-            
-        ff = FFmpeg(
-            inputs={vfile.name: None, afile.name: None},
-            outputs={newfile.name: '-y -c:v copy -c:a copy'}
-        )
-        ff.run()
+def video_status(request, task_id):
+    task_result = AsyncResult(task_id)
+    
+    if task_result.status == 'SUCCESS':
+        # If the video is ready, return the video URL
+        video_url = task_result.result  # This is the path returned by the Celery task
 
-        response = FileResponse(newfile, as_attachment=True)
-
-        # Optional: Set the filename for the download (you can customize the file name)
-        response['Content-Disposition'] = f'attachment; filename="video.mp4"'
-
-        return response
+        return FileResponse(open(video_url, "rb"), as_attachment=True)
         
+
+    if task_result.status == 'RUNNING':
+    # If the video is still processing, return the 'processing' status
+        return JsonResponse({'status': 'processing'})
+
+    else: 
+        return JsonResponse({'status': task_result.status})
+
+def processing_view(request, task_id):
+    return render(request, 'main/video_status.html', {'task_id': task_id})
 
 def get_name(request):
     if request.method == "POST":
