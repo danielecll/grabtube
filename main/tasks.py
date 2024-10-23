@@ -2,28 +2,40 @@ from celery import shared_task
 from django.core.files.temp import NamedTemporaryFile
 from ffmpy import FFmpeg
 from pytubefix import request as pyrequest
+from concurrent.futures import ThreadPoolExecutor
 
-@shared_task
-def generate_video(v, a, timeout=500, max_retries=30):
 
-    vfile = NamedTemporaryFile(suffix=".mp4")
+def download_audio_in_thread(a, timeout=500, max_retries=30):
     afile = NamedTemporaryFile(suffix=".mp3")
-
-    print(a)
-    print(v)
-    
-    try:
-        for chunk in pyrequest.stream(v, timeout, max_retries):
-            vfile.write(chunk)
-    except:
-        for chunk in pyrequest.seq_stream(v, timeout, max_retries):
-            vfile.write(chunk)
     try:
         for chunk in pyrequest.stream(a, timeout, max_retries):
             afile.write(chunk)
     except:
         for chunk in pyrequest.seq_stream(a, timeout, max_retries):
             afile.write(chunk)
+
+    
+    return afile
+
+@shared_task
+def generate_video(v, a, timeout=500, max_retries=30):
+
+    vfile = NamedTemporaryFile(suffix=".mp4")
+
+    with ThreadPoolExecutor() as executor:
+
+        future = executor.submit(download_audio_in_thread, a)
+        
+        try:
+            for chunk in pyrequest.stream(v, timeout, max_retries):
+                vfile.write(chunk)
+        except:
+            for chunk in pyrequest.seq_stream(v, timeout, max_retries):
+                vfile.write(chunk)
+                
+
+        afile = future.result()
+
 
 
 
@@ -34,7 +46,7 @@ def generate_video(v, a, timeout=500, max_retries=30):
         inputs={vfile.name: None, afile.name: None},
         outputs={newfile.name: '-y -c:v copy -c:a copy'}
     )
-    ff.run(check=True)
+    ff.run()
     
     vfile.close()
     afile.close()

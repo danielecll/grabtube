@@ -1,18 +1,20 @@
 import time
+import subprocess
 from django.shortcuts import render
 import pytubefix
 from .forms import urlForm
 from pytubefix import YouTube
 from datetime import timedelta
-from django.http import FileResponse
 from pytubefix import request as pyrequest
 from django.core.files.temp import NamedTemporaryFile
-from django.http import JsonResponse, HttpResponseRedirect
+from django.http import JsonResponse, HttpResponseRedirect, StreamingHttpResponse
 from django.urls import reverse
 from .tasks import generate_video
 from django.shortcuts import render
 from celery.result import AsyncResult
+import os
 
+t = "/home/ubuntu/grabtube/tokens/tokens.json"
 
 proxies = {
     "http": "http://14a76fc04a161:f1303164c3@185.54.12.120:12323",
@@ -30,17 +32,32 @@ def process(request):
         task = generate_video.delay(v, a)
 
         return HttpResponseRedirect(reverse('processing', args=[task.id]))
-            
+
+
+def file_iterator(file_name, chunk_size=32768):
+    with open(file_name, "rb") as f:
+        while True:
+            chunk = f.read(chunk_size)
+            if not chunk:
+                break
+            yield chunk
+
 
 def video_status(request, task_id):
     task_result = AsyncResult(task_id)
-    
+
     if task_result.status == 'SUCCESS':
         # If the video is ready, return the video URL
         video_url = task_result.result  # This is the path returned by the Celery task
 
-        return FileResponse(open(video_url, "rb"), as_attachment=True)
-        
+        response = StreamingHttpResponse(file_iterator(video_url), content_type='video/mp4')
+        response['Content-Length'] = os.path.getsize(video_url)
+        response['Content-Disposition'] = 'attachment; filename=video.mp4'
+
+        command = f"find /tmp -name '*.mp4' -type f -mmin +60 -exec rm {{}} \\; &"
+        subprocess.Popen(command, shell=True)
+
+        return response
 
     if task_result.status == 'RUNNING':
     # If the video is still processing, return the 'processing' status
@@ -60,7 +77,7 @@ def get_name(request):
                 url = form.cleaned_data["url"]
                 videos = {}
                 resolutions = ['480p', '1080p', '720p', '2160p']
-                yt = YouTube(url, proxies=proxies)
+                yt = YouTube(url, use_oauth=True, allow_oauth_cache=True, token_file=t)
                 thumbnail = yt.thumbnail_url
                 title = yt.title
                 length = str(timedelta(seconds=yt.length))
@@ -72,26 +89,30 @@ def get_name(request):
                             stream = yt.streams.filter(res=res, progressive=True)[0]
                             videos["4K"] = (stream.url, stream.filesize_mb)
                         
-                        except:
+                        except Exception as e:
+                            print(e)
                             try:
                                 streamv = yt.streams.filter(res=res, progressive=False)[0]
                                 streama = yt.streams.filter(only_audio=True)[0]
                                 videos["4K"] = (streamv.url, streama.url, "d")
-                            except:
+                            except Exception as e:
+                                print(e)
                                 videos["4K"] = "U"
-                                
+
                     else:
                         try:
-                        
+
                             stream = yt.streams.filter(res=res, progressive=True)[0]
                             videos[res] = (stream.url, stream.filesize_mb)
                         
-                        except:
+                        except Exception as e:
+                            print(e)
                             try:
                                 streamv = yt.streams.filter(res=res, progressive=False)[0]
                                 streama = yt.streams.filter(only_audio=True)[0]
                                 videos[res] = (streamv.url, streama.url, "d")
-                            except:
+                            except Exception as e:
+                                print(e)
                                 videos[res] = "U"
                         
 
@@ -101,7 +122,7 @@ def get_name(request):
                 url = form.cleaned_data["url"]  
                 videos = {}
                 resolutions = ['48kbps', '128kbps']
-                yt = YouTube(url, proxies=proxies)
+                yt = YouTube(url, use_oauth=True, allow_oauth_cache=True, token_file=t)
                 thumbnail = yt.thumbnail_url
                 title = yt.title
                 length = str(timedelta(seconds=yt.length))
@@ -125,7 +146,7 @@ def get_name(request):
                 url = form.cleaned_data["url"]
                 videos = {}
                 resolutions = ['50kbps', '70kbps', '160kbps']
-                yt = YouTube(url, proxies=proxies)
+                yt = YouTube(url, use_oauth=True, allow_oauth_cache=True, token_file=t)
                 thumbnail = yt.thumbnail_url
                 title = yt.title
                 length = str(timedelta(seconds=yt.length))

@@ -1,6 +1,4 @@
 {% load static %}
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,7 +31,7 @@
             font-size: 1.5rem;
             margin-bottom: 1rem;
         }
-        .spinner {
+        #spinner {
             border: 4px solid rgba(0, 0, 0, 0.1);
             border-left-color: #3c82f6;
             border-radius: 50%;
@@ -41,12 +39,16 @@
             height: 60px;
             animation: spin 1s linear infinite;
             margin: 20px auto;
+            opacity: 100;
         }
         @keyframes spin {
             to {
                 transform: rotate(360deg);
             }
         }
+	
+		
+        
         p {
             font-size: 1rem;
             color: #666;
@@ -72,66 +74,117 @@
             font-weight: bold;
             margin-top: 20px;
         }
+        #loading-message {
+        	opacity: 100;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Processing Your Video</h1>
-        <div class="spinner"></div>
-        <p>Please wait while your video is being generated...</p>
+        <div id="spinner"></div>
+        <p id="loading-message">Please wait while your video is being generated...</p>
+        <progress id="progress-bar" value="0" max="100"></progress>
+
         <a id="video-link" class="video-link" href="#" target="_blank">Watch Video</a>
         <p id="success-message" class="success-message">Download completed successfully!</p>
     </div>
-
     <script>
-        function checkStatus() {
-            fetch("{% url 'video_status' task_id=task_id %}")
-                .then(response => {
+        async function checkVideoStatus() {
+            const checkInterval = 5000; // Time between status checks in milliseconds
+            let isChecking = true;
+
+            while (isChecking) {
+                try {
+                    const response = await fetch(`{% url 'video_status' task_id=task_id %}`);
+
                     if (response.ok) {
                         const contentType = response.headers.get('Content-Type');
-                        if (contentType && contentType.startsWith('application/json')) {
-                            return response.json();
+
+                        if (contentType === 'application/json') {
+                            const data = await response.json(); // Expecting a JSON response
+                            handleJsonResponse(data);
                         } else {
-                            return response.blob();
+                            // If the response is not JSON, it should be a streaming file
+                            await streamVideoWithProgress(response);
+                            isChecking = false; // Stop checking as we are streaming the video now
                         }
                     } else {
-                        throw new Error(`HTTP error! status: ${response.status}`);
+                        console.error('Failed to fetch video status:', response.status);
+                        isChecking = false; // Stop checking on fetch error
                     }
-                })
-                .then(data => {
-                    if (data instanceof Blob) {
-                        if (data.size > 0) {
-                            const url = window.URL.createObjectURL(data);
-                            const link = document.createElement('a');
-                            link.href = url;
-                            link.download = 'video.mp4'; // Change as needed
-                            document.body.appendChild(link);
-                            link.click();
-                            link.remove();
-                            window.URL.revokeObjectURL(url);
-                            
-                            // Show success message
-                            document.querySelector('.spinner').style.display = 'none';
-                            document.getElementById('video-link').style.display = 'none';
-                            document.getElementById('success-message').style.display = 'block';
-			    document.title = "Success";
-                        } else {
-                            console.error("Received an empty Blob, file may not be ready.");
-                            setTimeout(checkStatus, 5000);
-                        }
-                    } else if (data && data.status) {
-                        console.log("File not ready, status:", data.status);
-                        setTimeout(checkStatus, 5000);
-                    } else {
-                        console.error("Unexpected response format:", data);
-                    }
-                })
-                .catch(error => {
-                    console.error('Error fetching file:', error);
-                });
+                } catch (error) {
+                    console.error('Error:', error);
+                    isChecking = false; // Stop checking on error
+                }
+
+                // Wait for the specified interval before checking again
+                await new Promise(resolve => setTimeout(resolve, checkInterval));
+            }
         }
 
-        window.onload = checkStatus;
+        function handleJsonResponse(data) {
+            if (data.status === 'SUCCESS') {
+                console.log('Video is ready for download.');
+            } else if (data.status === 'FAILURE') {
+                console.error('Video processing failed:', data.message || 'Unknown error');
+                alert('Video processing failed. Please try again later.');
+            } else {
+                console.log('Video is not ready yet:', data.status);
+            }
+        }
+
+        async function streamVideoWithProgress(response) {
+            const contentLength = response.headers.get('Content-Length');
+            if (!contentLength) {
+                console.error('Content-Length header is missing.');
+                return;
+            }
+
+            const totalBytes = parseInt(contentLength, 10);
+            const reader = response.body.getReader();
+            let receivedBytes = 0;
+
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.max = totalBytes; // Set the total file size as the max for the progress bar
+
+            const chunks = []; // For assembling the streamed file
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) {
+                    break;
+                }
+
+                chunks.push(value); // Accumulate the chunks
+                receivedBytes += value.length; // Track received bytes
+
+                // Update progress bar
+                progressBar.value = receivedBytes;
+
+                console.log(`Received ${receivedBytes} of ${totalBytes} bytes (${(receivedBytes / totalBytes * 100).toFixed(2)}%)`);
+            }
+
+            // Once the download is complete, create the Blob and trigger the download
+            const blob = new Blob(chunks, { type: 'video/mp4' });
+            const blobUrl = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = 'video.mp4'; // Set the filename
+            document.body.appendChild(a);
+            a.click();
+            a.remove(); // Clean up the DOM element
+
+            // Update title and display success message
+            document.title = "Successful Download";
+            document.getElementById('success-message').style.display = 'block';
+			document.getElementById('spinner').style.opacity = 0;
+			document.getElementById('loading-message').style.opacity = 0;
+        }
+        
+
+        // Call the function as soon as the page loads
+        checkVideoStatus();
     </script>
 </body>
 </html>
