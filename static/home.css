@@ -1,0 +1,310 @@
+
+body {
+    scrollbar-gutter: stable;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100vh;
+    background: linear-gradient(90deg, #FF6F20, #D50000);
+    font-family: Poppins, sans-serif;
+    padding-bottom: 5000px;
+}
+
+.headerlink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+    color: #2c2c2c;
+    text-decoration: none;
+}
+
+.header {
+    position: absolute;
+    width: 100%;
+    background-color: #F0F0F0;
+    z-index: 1000;
+    top: 0px;
+    left: 0px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+    color: #2c2c2c;
+    padding-bottom: 20px;
+    border-radius: 0 0 20px 20px;
+}
+
+    .logo {
+        width: 90px;
+        height: 90px;
+        padding-top: 20px;
+        padding-left: 50px;
+        margin-top: 0px;
+    }
+
+    .header h2 {
+        background: #2c2c2c;
+        margin-bottom: -30px;
+        margin-top: 40px;
+        background-clip: text;
+
+
+    }
+
+    .header h4 {
+        background: #2c2c2c;
+        background-clip: text;
+    }
+
+.header img {
+    vertical-align: middle;
+}
+
+/* Adjust the language picker styling */
+.languagepicker {
+    position: absolute;
+    top: 30px; /* Adjust this value to control vertical positioning */
+    right: 100px; /* Aligns the language picker to the right side */
+    background-color: #FFF;
+    padding: 0;
+    height: 40px; /* Only the first item is visible by default */
+    overflow: hidden; /* Hides the rest of the list */
+    transition: height 0.3s ease;
+    vertical-align: top;
+}
+
+
+    .languagepicker a {
+        color: #000;
+        text-decoration: none;
+    }
+
+    .languagepicker:hover {
+        right:83px;
+        height: 300px; /* Expands to show more items on hover */
+        overflow-y: scroll; /* Always show scrollbar on hover */
+    }
+
+    .languagepicker li {
+        display: block;
+        background: transparent;
+        padding: 0 20px;
+        line-height: 40px;
+        border-top: 1px solid #EEE;
+    }
+
+        .languagepicker li:hover {
+            background-color: #EEE;
+        }
+
+    .languagepicker a:first-child li {
+        border: none;
+        background: transparent;
+    }
+
+    .languagepicker li img {
+        margin-right: 15px;
+    }
+
+    .roundborders {
+        border-radius: 5px;
+    }
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin: auto 0;
+    max-width: 1025px;
+    padding: 20px;
+    padding-bottom: 0px;
+    background: #FAFAFA;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.para {
+    text-align: left;
+    color: black;
+    font-family: 'Poppins', sans-serif;
+    text-align: left;
+    max-width: 1025px;
+    margin: 20px auto;
+    font-size: 20px;
+    background: #FAFAFA;
+    padding: 20px; /* Padding for better spacing */
+    border-radius: 8px; /* Rounded corners for a softer look */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+li{
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+
+
+.list-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.list-wrapper {
+    margin-top: -30px; /* Pushes the list down to align them equally */
+    
+}
+
+.input-group {
+    display: flex;
+    width: 100%;
+    position: relative;
+}
+
+.input-gif {
+    height: 50px;
+    margin-top: 15px;
+}
+
+form {
+    width: 100%;
+    text-align: center;
+    
+}
+
+.input-group input[type="text"] {
+    flex: 1;
+    padding: 15px;
+    width: 100%;
+    font-size: 18px;
+    border: 5px solid transparent;
+    background: linear-gradient(#fff 0 0) padding-box, linear-gradient(90deg, #FF6F20, #D50000) border-box;
+    border-radius: 8px 0 0 8px;
+    outline: none;
+}
+
+
+.input-group select {
+    width: auto;
+    padding: 15px;
+    font-size: 18px;
+    border: 5px solid transparent;
+    background: linear-gradient(#fff 0 0) padding-box, linear-gradient(270deg, #FF6F20, #D50000) border-box;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    outline: none;
+    cursor: pointer;
+}
+
+        .input-group select option {
+            color: black;
+        }
+        
+
+
+    .download-btn {
+        display: inline-flex;
+        align-items: center;
+        background: linear-gradient(90deg, #FF6F20, #D50000); /* Dark Red */
+        color: white;
+        padding: 13px 50px; /* Increased padding for more width */
+        border-radius: 35px; /* Increased roundness */
+        border: 0px solid #fc1d00; /* Orange-red border */
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+        font-size: 18px; /* Slightly larger text */
+        position: relative;
+        box-shadow: 0 0 0px rgba(255, 69, 0, 0); /* No shadow initially */
+        transition: background-color 0.4s, transform 0.4s, box-shadow 0.4s, color 0.4s;
+        width: 800px; /* Custom width */
+        margin-top: 25px;
+        justify-content: center; /* Center the content */
+    }
+
+    .download-btn:hover {
+        transform: scale(103%, 103%); /* Slight lift */
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.7); /* Orange-red glowing shadow */
+    }
+
+/* Container style with grid layout */
+.feature-list-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    grid-gap: 20px;
+    max-width: 1025px;
+    padding: 20px;
+    border-radius: 8px; /* Rounded corners for a softer look */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background: #FAFAFA;
+}
+
+/* Individual feature item style */
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    background: linear-gradient(90deg, #FF6F20, #D50000);
+    
+    border-radius: 8px;
+    font-weight: 550;
+}
+
+    /* Icon style */
+    .feature-item i {
+        font-size: 30px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    /* Feature text style */
+    .feature-item h4 {
+        font-size: 18px;
+        margin: 5px 0;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .feature-item p {
+        
+        font-size: 16px;
+    }
+
+/* Responsive layout for smaller screens */
+@media (max-width: 768px) {
+    .feature-list-container {
+        grid-template-columns: 1fr; /* Single column on smaller screens */
+    }
+}
+
+
+.faq-container {
+    max-width: 1025px;
+    margin: 15px auto;
+    padding: 20px;
+    background: #FAFAFA;
+    border-radius: 8px; /* Rounded corners for a softer look */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    color: black;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Question style */
+.faq-item {
+    margin-bottom: 15px;
+    background-color: rgba(0, 0, 0, 0.05); /* 30% opacity white */
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+p {
+    font-size: 14px;
+    font-weight: 700;
+}
