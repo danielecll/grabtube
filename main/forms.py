@@ -1,9 +1,15 @@
 from django import forms
 
-class urlForm(forms.Form):
-    url = forms.CharField(label="", widget=forms.TextInput(attrs={'class':'url', 'placeholder': 'Input a YouTube link to get started'}))      
-    
-    _format = forms.CharField(label="", widget=forms.Select(choices=[("mp4", "mp4"), ("m4a", "m4a"), ("weba", "weba")]))
 
+class urlForm(forms.Form):
     
+    fformat = forms.ChoiceField(  # Use ChoiceField instead of CharField for select options
+        label="",
+        choices=[
+            ("mp4", "MP4"),
+            ("m4a", "M4A"),
+            ("weba", "WEBA")
+        ],
+        widget=forms.Select(attrs={'class': 'select-field'})  # Change class for better styling
+    )
     
