@@ -12,6 +12,8 @@ from django.urls import reverse
 from .tasks import generate_video
 from django.shortcuts import render
 from celery.result import AsyncResult
+from .content import content
+from .contentd import contentd
 import os
 
 t = "/home/ubuntu/grabtube/tokens/tokens.json"
@@ -64,20 +66,21 @@ def video_status(request, task_id):
         return JsonResponse({'status': 'processing'})
 
     else: 
-        return JsonResponse({'status': task_result.status})
+        return JsonResponse({'status': task_result.status, 'message': task_result.traceback})
 
 def processing_view(request, task_id):
     return render(request, 'main/video_status.html', {'task_id': task_id})
 
 def get_name(request):
+    lang = request.GET.get("q", "en")
     if request.method == "POST":
         form = urlForm(request.POST)
         if form.is_valid():
-            if form.cleaned_data["_format"] == "mp4":
+            if form.cleaned_data["fformat"] == "mp4":
                 url = form.cleaned_data["url"]
                 videos = {}
                 resolutions = ['480p', '1080p', '720p', '2160p']
-                yt = YouTube(url, use_oauth=True, allow_oauth_cache=True, token_file=t)
+                yt = YouTube(url, proxies=proxies)#use_oauth=True, allow_oauth_cache=True, token_file=t)
                 thumbnail = yt.thumbnail_url
                 title = yt.title
                 length = str(timedelta(seconds=yt.length))
@@ -116,13 +119,13 @@ def get_name(request):
                                 videos[res] = "U"
                         
 
-                return render(request, "main/downloadv.html", {"title": title, "url": videos, "thumbnail": thumbnail, "length": length, "channel": channel})
+                return render(request, "main/downloadv.html", {"title": title, "url": videos, "thumbnail": thumbnail, "length": length, "channel": channel, "content": contentd[lang]})
             
-            elif form.cleaned_data["_format"] == "m4a":
+            elif form.cleaned_data["fformat"] == "m4a":
                 url = form.cleaned_data["url"]  
                 videos = {}
                 resolutions = ['48kbps', '128kbps']
-                yt = YouTube(url, use_oauth=True, allow_oauth_cache=True, token_file=t)
+                yt = YouTube(url, proxies=proxies)#use_oauth=True, allow_oauth_cache=True, token_file=t)
                 thumbnail = yt.thumbnail_url
                 title = yt.title
                 length = str(timedelta(seconds=yt.length))
@@ -140,13 +143,13 @@ def get_name(request):
     
     
                 # Fetch the video content
-                return render(request, "main/downloada.html", {"title": title, "url": videos, "thumbnail": thumbnail, "length": length, "channel": channel})
+                return render(request, "main/downloada.html", {"title": title, "url": videos, "thumbnail": thumbnail, "length": length, "channel": channel, "content": contentd[lang]})
             
-            elif form.cleaned_data["_format"] == "weba":
+            elif form.cleaned_data["fformat"] == "weba":
                 url = form.cleaned_data["url"]
                 videos = {}
                 resolutions = ['50kbps', '70kbps', '160kbps']
-                yt = YouTube(url, use_oauth=True, allow_oauth_cache=True, token_file=t)
+                yt = YouTube(url, proxies=proxies)#use_oauth=True, allow_oauth_cache=True, token_file=t)
                 thumbnail = yt.thumbnail_url
                 title = yt.title
                 length = str(timedelta(seconds=yt.length))
@@ -164,12 +167,12 @@ def get_name(request):
     
     
                 # Fetch the video content
-                return render(request, "main/downloada.html", {"title": title, "url": videos, "thumbnail": thumbnail, "length": length, "channel": channel})
+                return render(request, "main/downloada.html", {"title": title, "url": videos, "thumbnail": thumbnail, "length": length, "channel": channel, "content": contentd[lang]})
             
     
     else:
         form = urlForm()
 
-    
-    return render(request, "main/home.html", {"form": form})
+    lang = request.GET.get("q", "en")
 
+    return render(request, "main/home.html", {"form": form, "content": content[lang], "lang": lang})

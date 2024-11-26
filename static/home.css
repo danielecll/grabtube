@@ -5,120 +5,18 @@ body {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    height: 100vh;
     background: linear-gradient(90deg, #FF6F20, #D50000);
     font-family: Poppins, sans-serif;
     padding-bottom: 5000px;
 }
 
-.headerlink {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Poppins', sans-serif;
-    color: #2c2c2c;
-    text-decoration: none;
-}
-
-.header {
-    position: absolute;
-    width: 100%;
-    background-color: #F0F0F0;
-    z-index: 1000;
-    top: 0px;
-    left: 0px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Poppins', sans-serif;
-    color: #2c2c2c;
-    padding-bottom: 20px;
-    border-radius: 0 0 20px 20px;
-}
-
-    .logo {
-        width: 90px;
-        height: 90px;
-        padding-top: 20px;
-        padding-left: 50px;
-        margin-top: 0px;
-    }
-
-    .header h2 {
-        background: #2c2c2c;
-        margin-bottom: -30px;
-        margin-top: 40px;
-        background-clip: text;
-
-
-    }
-
-    .header h4 {
-        background: #2c2c2c;
-        background-clip: text;
-    }
-
-.header img {
-    vertical-align: middle;
-}
-
-/* Adjust the language picker styling */
-.languagepicker {
-    position: absolute;
-    top: 30px; /* Adjust this value to control vertical positioning */
-    right: 100px; /* Aligns the language picker to the right side */
-    background-color: #FFF;
-    padding: 0;
-    height: 40px; /* Only the first item is visible by default */
-    overflow: hidden; /* Hides the rest of the list */
-    transition: height 0.3s ease;
-    vertical-align: top;
-}
-
-
-    .languagepicker a {
-        color: #000;
-        text-decoration: none;
-    }
-
-    .languagepicker:hover {
-        right:83px;
-        height: 300px; /* Expands to show more items on hover */
-        overflow-y: scroll; /* Always show scrollbar on hover */
-    }
-
-    .languagepicker li {
-        display: block;
-        background: transparent;
-        padding: 0 20px;
-        line-height: 40px;
-        border-top: 1px solid #EEE;
-    }
-
-        .languagepicker li:hover {
-            background-color: #EEE;
-        }
-
-    .languagepicker a:first-child li {
-        border: none;
-        background: transparent;
-    }
-
-    .languagepicker li img {
-        margin-right: 15px;
-    }
-
-    .roundborders {
-        border-radius: 5px;
-    }
 
 .container {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    margin-top: 150px;
     gap: 1rem;
     width: 100%;
-    margin: auto 0;
     max-width: 1025px;
     padding: 20px;
     padding-bottom: 0px;
@@ -166,10 +64,7 @@ li{
     position: relative;
 }
 
-.input-gif {
-    height: 50px;
-    margin-top: 15px;
-}
+
 
 form {
     width: 100%;
@@ -204,27 +99,28 @@ form {
         .input-group select option {
             color: black;
         }
-        
 
 
-    .download-btn {
-        display: inline-flex;
-        align-items: center;
-        background: linear-gradient(90deg, #FF6F20, #D50000); /* Dark Red */
-        color: white;
-        padding: 13px 50px; /* Increased padding for more width */
-        border-radius: 35px; /* Increased roundness */
-        border: 0px solid #fc1d00; /* Orange-red border */
-        text-decoration: none;
-        font-family: Arial, sans-serif;
-        font-size: 18px; /* Slightly larger text */
-        position: relative;
-        box-shadow: 0 0 0px rgba(255, 69, 0, 0); /* No shadow initially */
-        transition: background-color 0.4s, transform 0.4s, box-shadow 0.4s, color 0.4s;
-        width: 800px; /* Custom width */
-        margin-top: 25px;
-        justify-content: center; /* Center the content */
-    }
+
+.download-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(90deg, #FF6F20, #D50000); /* Dark Red */
+    color: white;
+    padding: 13px 50px; /* Increased padding for more width */
+    border-radius: 35px; /* Increased roundness */
+    border: 0px solid #fc1d00; /* Orange-red border */
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 18px; /* Slightly larger text */
+    position: relative;
+    box-shadow: 0 0 0px rgba(255, 69, 0, 0); /* No shadow initially */
+    transition: background-color 0.4s, transform 0.4s, box-shadow 0.4s, color 0.4s;
+    width: 800px; /* Custom width */
+    margin-top: 25px;
+    justify-content: center; /* Center the content */
+}
 
     .download-btn:hover {
         transform: scale(103%, 103%); /* Slight lift */
@@ -290,7 +186,7 @@ form {
     padding: 20px;
     background: #FAFAFA;
     border-radius: 8px; /* Rounded corners for a softer look */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     color: black;
     font-family: 'Poppins', sans-serif;
 }
@@ -298,7 +194,7 @@ form {
 /* Question style */
 .faq-item {
     margin-bottom: 15px;
-    background-color: rgba(0, 0, 0, 0.05); /* 30% opacity white */
+    background-color: rgba(0, 0, 0, 0.10); /* 30% opacity white */
     padding: 15px;
     border-radius: 8px;
     font-size: 18px;
@@ -308,3 +204,4 @@ p {
     font-size: 14px;
     font-weight: 700;
 }
+

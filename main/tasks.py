@@ -53,4 +53,3 @@ def generate_video(v, a, timeout=500, max_retries=30):
     newfile.close()
 
     return newfile.name  # or however you want to return the output
-

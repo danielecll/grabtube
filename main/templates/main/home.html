@@ -12,144 +12,46 @@
 </head>
 
 <body>
-    <div class="header">
-        <a class="headerlink" href="/">
-            <img class="logo" src="{% static 'logo.png' %}">
 
-            <div>
-                <h2>Free YouTube Downloader</h2>
-                <h4>Download YouTube videos fast&easy</h4>
-            </div>
-            <img src="{% static 'cat.gif' %}" class="input-gif" alt="GIF">
-        </a>
-        <ul class="languagepicker roundborders large">
-            <a href="#gb">
-            <li><img src="https://flagsapi.com/GB/flat/32.png" />English</li>
-            </a>
-            <a href="#de">
-            <li><img src="https://flagsapi.com/DE/flat/32.png" />Deutsch</li>
-            </a>
-            <a href="#fr">
-            <li><img src="https://flagsapi.com/FR/flat/32.png" />Français</li>
-            </a>
-            <a href="#es">
-            <li><img src="https://flagsapi.com/ES/flat/32.png" />Español</li>
-            </a>
-            <a href="#it">
-            <li><img src="https://flagsapi.com/IT/flat/32.png" />Italiano</li>
-            </a>
-            <a href="#zh">
-            <li><img src="https://flagsapi.com/CN/flat/32.png" />中文 (Chinese)</li>
-            </a>
-            <a href="#ja">
-            <li><img src="https://flagsapi.com/JP/flat/32.png" />日本語 (Japanese)</li>
-            </a>
-            <a href="#ko">
-            <li><img src="https://flagsapi.com/KR/flat/32.png" />한국어 (Korean)</li>
-            </a>
-            <a href="#pt">
-            <li><img src="https://flagsapi.com/PT/flat/32.png" />Português</li>
-            </a>
-            <a href="#nl">
-            <li><img src="https://flagsapi.com/NL/flat/32.png" />Nederlands</li>
-            </a>
-            <a href="#ru">
-            <li><img src="https://flagsapi.com/RU/flat/32.png" />Русский (Russian)</li>
-            </a>
-            <a href="#ar">
-            <li><img src="https://flagsapi.com/SA/flat/32.png" />العربية (Arabic)</li>
-            </a>
-            <a href="#hi">
-            <li><img src="https://flagsapi.com/IN/flat/32.png" />हिन्दी (Hindi)</li>
-            </a>
-            <a href="#ur">
-            <li><img src="https://flagsapi.com/PK/flat/32.png" />اردو (Urdu)</li>
-            </a>
-            <a href="#bn">
-            <li><img src="https://flagsapi.com/BD/flat/32.png" />বাংলা (Bengali)</li>
-            </a>
-            <a href="#tr">
-            <li><img src="https://flagsapi.com/TR/flat/32.png" />Türkçe (Turkish)</li>
-            </a>
-            <a href="#vi">
-            <li><img src="https://flagsapi.com/VN/flat/32.png" />Tiếng Việt</li>
-            </a>
-            <a href="#th">
-            <li><img src="https://flagsapi.com/TH/flat/32.png" />ภาษาไทย (Thai)</li>
-            </a>
-            <a href="#fa">
-            <li><img src="https://flagsapi.com/IR/flat/32.png" />فارسی (Persian)</li>
-            </a>
-            <a href="#pl">
-            <li><img src="https://flagsapi.com/PL/flat/32.png" />Polski</li>
-            </a>
-            <a href="#sv">
-            <li><img src="https://flagsapi.com/SE/flat/32.png" />Svenska</li>
-            </a>
-            <a href="#no">
-            <li><img src="https://flagsapi.com/NO/flat/32.png" />Norsk</li>
-            </a>
-            <a href="#da">
-            <li><img src="https://flagsapi.com/DK/flat/32.png" />Dansk</li>
-            </a>
-            <a href="#fi">
-            <li><img src="https://flagsapi.com/FI/flat/32.png" />Suomi</li>
-            </a>
-            <a href="#cs">
-            <li><img src="https://flagsapi.com/CZ/flat/32.png" />Čeština</li>
-            </a>
-            <a href="#el">
-            <li><img src="https://flagsapi.com/GR/flat/32.png" />Ελληνικά (Greek)</li>
-            </a>
-            <a href="#he">
-            <li><img src="https://flagsapi.com/IL/flat/32.png" />עברית (Hebrew)</li>
-            </a>
-            <a href="#ms">
-            <li><img src="https://flagsapi.com/MY/flat/32.png" />Bahasa Melayu</li>
-            </a>
-            <a href="#tl">
-            <li><img src="https://flagsapi.com/PH/flat/32.png" />Filipino</li>
-            </a>
-        </ul>
-    </div>
+    {% include 'header.html' %}
 
-    <div class="container" style="margin-top: 2400px;">
+    <div class="container">
         <form method="POST">
             {% csrf_token %}
             <div class="input-group">
                 <label for="url"></label>
-                <input type="text" id="url" name="url" style="class="input-field" placeholder="Input a YouTube link to get started">
-                
+                <input type="text" id="url" name="url" style="class=" input-field" placeholder="{{ content.placeholder }}">
+
                 {{ form.fformat }}
             </div>
             <button class="download-btn" type="submit">Download</button>
         </form>
     </div>
     <div class="para">
-        <h5 style="text-align: left; margin-bottom: 0px;">Grabtube is a free YouTube downloader tool that lets you convert and download YouTube videos in the highest quality. It supports formats such as MP4, M4A, WEBA You can quickly download videos from YouTube in resolutions like 360p, 720p, 1080p, and even 4K, all without needing to install any software or applications. Grabtube works on Android, IOS, Computers and basically every device. It’s a fast, secure, and free way to save thousands of your favorite YouTube videos.</h5>
+        <h5 style="text-align: left; margin-bottom: 0px;">{{ content.description }}</h5>
 
         <div style="display: flex; justify-content: center; max-width: 1150px; margin: 20px auto; gap: 40px; ">
             <div class="list-section">
-                <h5>How to Download YouTube Videos Using Grabtube</h5>
+                <h5>{{ content.howto }}</h5>
                 <div class="list-wrapper">
                     <ul style="text-align: left; max-width: 1200px; margin: 20px auto; font-size: 15px;">
-                        <li><strong>Paste the Video Link:</strong> Enter the video link into the Grabtube search box.</li>
-                        <li><strong>Select File Type:</strong> Choose either MP3 (audio) or MP4 (video) format.</li>
-                        <li><strong>Choose Quality:</strong> Select your desired quality option before saving the file to your device.</li>
-                        <li><strong>Click Download:</strong> Press the "Download" button to start the process.</li>
+                        <li><strong>{{ content.h1 }}</strong>{{ content.h11 }}</li>
+                        <li><strong>{{ content.h2 }}</strong>{{ content.h22 }}</li>
+                        <li><strong>{{ content.h3 }}</strong>{{ content.h33 }}</li>
+                        <li><strong>{{ content.h4 }}</strong>{{ content.h44 }}</li>
 
                     </ul>
                 </div>
 
             </div>
             <div class="list-section">
-                <h5>Features</h5>
+                <h5>{{ content.features }}</h5>
                 <div class="list-wrapper">
                     <ul style="text-align: left; max-width: 1200px; margin: 20px auto; font-size: 15px;">
-                        <li><strong>Unlimited Downloads:</strong> Download as many YouTube videos as you want, free of charge.</li>
-                        <li><strong>Fast Downloading:</strong> Enjoy quick download speeds from our high-speed server.</li>
-                        <li><strong>No Registration Required:</strong> Use the tool without needing to sign up.</li>
-                        <li><strong>Variety of Formats and Quality:</strong> Supports multiple formats and quality options.</li>
+                        <li><strong>{{ content.f1 }}</strong>{{ content.f11 }}</li>
+                        <li><strong>{{ content.f2 }}</strong>{{ content.f22 }}</li>
+                        <li><strong>{{ content.f3 }}</strong>{{ content.f33 }}</li>
+                        <li><strong>{{ content.f4 }}</strong>{{ content.f44 }}</li>
                     </ul>
                 </div>
             </div>
@@ -159,115 +61,115 @@
         <!-- Feature 1: Download in 480p, 720p, 1080p, and 4K -->
         <div class="feature-item">
             <i class="fas fa-video"></i>
-            <h4>High-Resolution Video</h4>
-            <p>Download YouTube videos in 480p, 720p, 1080p, and 4K for the best viewing experience.</p>
+            <h4>{{ content.d1 }}</h4>
+            <p>{{ content.d11 }}</p>
         </div>
 
         <!-- Feature 2: Audio Formats M4A and WEBA -->
         <div class="feature-item">
             <i class="fas fa-music"></i>
-            <h4>Audio Downloads</h4>
-            <p>Choose from audio formats like M4A and WEBA to save your favorite music or podcasts.</p>
+            <h4>{{ content.d2 }}</h4>
+            <p>{{ content.d22 }}</p>
         </div>
 
         <!-- Feature 3: Fast Download Speed -->
         <div class="feature-item">
             <i class="fas fa-bolt"></i>
-            <h4>Fast Download Speed</h4>
-            <p>Enjoy quick downloads with Grabtube’s optimized high-speed servers.</p>
+            <h4>{{ content.d3 }}</h4>
+            <p>{{ content.d33 }}</p>
         </div>
 
         <!-- Feature 4: Easy and Simple to Use -->
         <div class="feature-item">
             <i class="fas fa-thumbs-up"></i>
-            <h4>User-Friendly Interface</h4>
-            <p>A simple interface makes it easy for anyone to download videos effortlessly.</p>
+            <h4>{{ content.d4 }}</h4>
+            <p>{{ content.d44 }}</p>
         </div>
 
         <!-- Feature 5: No Sign-Up Required -->
         <div class="feature-item">
             <i class="fas fa-user-slash"></i>
-            <h4>No Registration Needed</h4>
-            <p>Start downloading instantly without any need for registration or login.</p>
+            <h4>{{ content.d5 }}</h4>
+            <p>{{ content.d55 }}</p>
         </div>
 
         <!-- Feature 6: Unlimited Downloads -->
         <div class="feature-item">
             <i class="fas fa-infinity"></i>
-            <h4>Unlimited Downloads</h4>
-            <p>Download as many videos as you want without any restrictions or limits.</p>
+            <h4>{{ content.d6 }}</h4>
+            <p>{{ content.d66 }}</p>
         </div>
     </div>
     <div class="faq-container">
-        <h2>Frequently Asked Questions</h2>
+        <h2>{{ content.faq }}</h2>
 
-        <div class="faq-item" onclick="toggleAnswer(1)">
-            <h4>1. What is Grabtube, and how does it work?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a1 }}</h4>
             <div class="faq-answer" id="answer-1">
-                <p>Grabtube is a free online tool that lets you download YouTube videos and audio in various formats and resolutions, including 480p, 720p, 1080p, and 4K.</p>
+                <p>{{ content.a11 }}</p>
             </div>
         </div>
 
-        <div class="faq-item" onclick="toggleAnswer(2)">
-            <h4>2. Is Grabtube free to use?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a2 }}</h4>
             <div class="faq-answer" id="answer-2">
-                <p>Yes, Grabtube is completely free. You can download as many videos and audio files as you like without any subscription or hidden fees.</p>
+                <p>{{ content.a22 }}</p>
             </div>
         </div>
 
-        <div class="faq-item" onclick="toggleAnswer(3)">
-            <h4>3. Do I need to create an account to use Grabtube?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a3 }}</h4>
             <div class="faq-answer" id="answer-3">
-                <p>No account or registration is required. You can start downloading videos right away without any sign-up process.</p>
+                <p>{{ content.a33 }}</p>
             </div>
         </div>
 
-        <div class="faq-item" onclick="toggleAnswer(4)">
-            <h4>4. What video formats and qualities does Grabtube support?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a4 }}</h4>
             <div class="faq-answer" id="answer-4">
-                <p>Grabtube supports multiple video resolutions, including 480p, 720p, 1080p, and 4K, as well as audio formats like M4A and WEBA.</p>
+                <p>{{ content.a44 }}</p>
             </div>
         </div>
 
-        <div class="faq-item" onclick="toggleAnswer(5)">
-            <h4>5. Can I download only the audio from a YouTube video?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a5 }}</h4>
             <div class="faq-answer" id="answer-5">
-                <p>Yes, you can choose audio-only formats like M4A or WEBA if you prefer to download just the audio from a video.</p>
+                <p>{{ content.a55 }}</p>
             </div>
         </div>
 
-        <div class="faq-item" onclick="toggleAnswer(6)">
-            <h4>6. Are there any limits on the number of downloads?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a6}}</h4>
             <div class="faq-answer" id="answer-6">
-                <p>No, there are no limits on the number of downloads. You can download as many videos or audio files as you want with Grabtube.</p>
+                <p>{{ content.a66 }}</p>
             </div>
         </div>
 
-        <div class="faq-item" onclick="toggleAnswer(7)">
-            <h4>7. Is Grabtube compatible with all devices?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a7 }}</h4>
             <div class="faq-answer" id="answer-7">
-                <p>Yes, Grabtube works on any device with an internet browser, including Android, iOS, Windows, and macOS devices.</p>
+                <p>{{ content.a77 }}</p>
             </div>
         </div>
 
-        <div class="faq-item" onclick="toggleAnswer(8)">
-            <h4>8. How do I download a video with Grabtube?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a8 }}</h4>
             <div class="faq-answer" id="answer-8">
-                <p>Simply paste the video link, select your preferred format and resolution, and hit "Download" to save the file to your device.</p>
+                <p>{{ content.a88 }}</p>
             </div>
         </div>
 
-        <div class="faq-item" onclick="toggleAnswer(9)">
-            <h4>9. Is it legal to download videos from YouTube using Grabtube?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a9 }}</h4>
             <div class="faq-answer" id="answer-9">
-                <p>Downloading videos may be against YouTube’s Terms of Service, depending on the intended use. Please ensure you have permission or the content is royalty-free before downloading.</p>
+                <p>{{ content.a99 }}</p>
             </div>
         </div>
 
-        <div class="faq-item" onclick="toggleAnswer(10)">
-            <h4>10. What should I do if a download fails or the link doesn’t work?</h4>
+        <div class="faq-item">
+            <h4>{{ content.a10 }}</h4>
             <div class="faq-answer" id="answer-10">
-                <p>Check your internet connection and try the link again. If the issue persists, the video may be restricted or unsupported by Grabtube.</p>
+                <p>{{ content.a1010 }}</p>
             </div>
         </div>
     </div>
@@ -278,10 +180,19 @@
         languagePicker.addEventListener('mouseleave', () => {
             languagePicker.scrollTop = 0;
         });
+
+        var elem = document.getElementById('{{ lang }}');
+
+        var parent = document.getElementById('par');
+        var firstChild = parent.firstChild; // Get the first child of the parent
+
+        // Move child1 to the start
+        parent.insertBefore(elem, firstChild);
     </script>
 
 </body>
 
 
 </html>
+
 
