@@ -15,6 +15,7 @@ from celery.result import AsyncResult
 from .content import content
 from .contentd import contentd
 import os
+import json
 
 t = "/home/ubuntu/grabtube/tokens/tokens.json"
 
@@ -29,11 +30,11 @@ def process(request):
 
         v = request.GET.get('v')
         a = request.GET.get('a')
-        
+        s = request.GET.get('s')        
 
-        task = generate_video.delay(v, a)
+        task = generate_video.delay(v=v, a=a, s=s)
 
-        return HttpResponseRedirect(reverse('processing', args=[task.id]))
+        return HttpResponseRedirect(reverse('processing', args=[task.id, s]))
 
 
 def file_iterator(file_name, chunk_size=32768):
@@ -47,7 +48,7 @@ def file_iterator(file_name, chunk_size=32768):
 
 def video_status(request, task_id):
     task_result = AsyncResult(task_id)
-
+    
     if task_result.status == 'SUCCESS':
         # If the video is ready, return the video URL
         video_url = task_result.result  # This is the path returned by the Celery task
@@ -68,8 +69,9 @@ def video_status(request, task_id):
     else: 
         return JsonResponse({'status': task_result.status, 'message': task_result.traceback})
 
-def processing_view(request, task_id):
-    return render(request, 'main/video_status.html', {'task_id': task_id})
+def processing_view(request, task_id, s):
+    
+    return render(request, 'main/video_status.html', {'task_id': task_id, 's': s})
 
 def get_name(request):
     lang = request.GET.get("q", "en")
@@ -82,6 +84,7 @@ def get_name(request):
                 resolutions = ['480p', '1080p', '720p', '2160p']
                 yt = YouTube(url, proxies=proxies)#use_oauth=True, allow_oauth_cache=True, token_file=t)
                 thumbnail = yt.thumbnail_url
+                size = {}
                 title = yt.title
                 length = str(timedelta(seconds=yt.length))
                 channel=yt.author
@@ -91,22 +94,25 @@ def get_name(request):
                         
                             stream = yt.streams.filter(res=res, progressive=True)[0]
                             videos["4K"] = (stream.url, stream.filesize_mb)
-                        
+                            size["4K"] = stream.filesize_mb
                         except Exception as e:
                             print(e)
                             try:
                                 streamv = yt.streams.filter(res=res, progressive=False)[0]
                                 streama = yt.streams.filter(only_audio=True)[0]
                                 videos["4K"] = (streamv.url, streama.url, "d")
+                                size["4K"] = streamv.filesize_mb
                             except Exception as e:
                                 print(e)
                                 videos["4K"] = "U"
+                                size["4K"] = 0
 
                     else:
                         try:
 
                             stream = yt.streams.filter(res=res, progressive=True)[0]
                             videos[res] = (stream.url, stream.filesize_mb)
+                            size[res] = stream.filesize_mb
                         
                         except Exception as e:
                             print(e)
@@ -114,12 +120,13 @@ def get_name(request):
                                 streamv = yt.streams.filter(res=res, progressive=False)[0]
                                 streama = yt.streams.filter(only_audio=True)[0]
                                 videos[res] = (streamv.url, streama.url, "d")
+                                size[res] = streamv.filesize_mb
                             except Exception as e:
                                 print(e)
                                 videos[res] = "U"
-                        
+                                size[res] = 0
 
-                return render(request, "main/downloadv.html", {"title": title, "url": videos, "thumbnail": thumbnail, "length": length, "channel": channel, "content": contentd[lang]})
+                return render(request, "main/downloadv.html", {"title": title, "url": videos, "thumbnail": thumbnail, "length": length, "channel": channel, "content": contentd[lang], "sizes": size})
             
             elif form.cleaned_data["fformat"] == "m4a":
                 url = form.cleaned_data["url"]  

@@ -1,5 +1,5 @@
 {% load static %}
-
+{% load custom_filters %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,14 +36,14 @@
 
             <li class="row">
 
-                <a onclick="FFMPEG('{{value.0}}', '{{value.1}}')" id="{{key}}" class="download-btn">
+                <a onclick="FFMPEG('{{value.0}}', '{{value.1}}', {{ sizes|get:key }})" id="{{key}}" class="download-btn">
                     <p class="res">{{key}}</p>
                     <p style="text-align: center;">{{content.dwn}}</p>
                 </a>
             </li>
             {% else %}
             <li class="row">
-                <a onclick="FFMPEG('{{value.0}}', '{{value.1}}')" id="{{key}}" class="download-btn">
+                <a onclick="FFMPEG('{{value.0}}', '{{value.1}}', {{ sizes|get:key }})" id="{{key}}" class="download-btn">
                     <p class="res">{{key}}</p>
                     <p style="text-align: center;">{{content.dwn}}</p>
                 </a>
@@ -66,7 +66,7 @@
         <h5 style="text-align: left; margin-top: 0px; margin-bottom: 0px;">{{ content.dsc }}</h5>
     </div>
     <script>
-        function FFMPEG(v, a) {window.location.href = `/sf/?v=${encodeURIComponent(v)}&a=${encodeURIComponent(a)}`;}
+        function FFMPEG(v, a, s) { window.location.href = `/sf/?v=${encodeURIComponent(v)}&a=${encodeURIComponent(a)}&s=${encodeURIComponent(s)}`;}
     </script>
 </body>
 </html>

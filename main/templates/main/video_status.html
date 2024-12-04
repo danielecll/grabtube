@@ -134,6 +134,8 @@
             }
         }
 
+		
+		
         async function streamVideoWithProgress(response) {
             const contentLength = response.headers.get('Content-Length');
             if (!contentLength) {
@@ -144,9 +146,6 @@
             const totalBytes = parseInt(contentLength, 10);
             const reader = response.body.getReader();
             let receivedBytes = 0;
-
-            const progressBar = document.getElementById('progress-bar');
-            progressBar.max = totalBytes; // Set the total file size as the max for the progress bar
 
             const chunks = []; // For assembling the streamed file
             while (true) {
@@ -159,7 +158,7 @@
                 receivedBytes += value.length; // Track received bytes
 
                 // Update progress bar
-                progressBar.value = receivedBytes;
+                
 
                 console.log(`Received ${receivedBytes} of ${totalBytes} bytes (${(receivedBytes / totalBytes * 100).toFixed(2)}%)`);
             }
@@ -176,15 +175,51 @@
             a.remove(); // Clean up the DOM element
 
             // Update title and display success message
-            document.title = "Successful Download";
-            document.getElementById('success-message').style.display = 'block';
-			document.getElementById('spinner').style.opacity = 0;
-			document.getElementById('loading-message').style.opacity = 0;
+            
         }
-        
 
-        // Call the function as soon as the page loads
+    async function progressBarUpdate(s) {
+    const progressBar = document.getElementById('progress-bar');
+
+    // Round up s to the nearest integer
+    s = Math.ceil(s);
+
+    // seconds is the duration in seconds for the progress bar to reach 100%
+    let seconds = s / 3; 
+
+    // Set the progress bar max value
+    progressBar.max = 100;
+
+    // Interval time in ms
+    const interval = 10;
+
+    // Calculate how much to increase the progress per interval (in percentage)
+    const step = 100 / (seconds * 1000 / interval);
+
+    // Initialize the progress variable
+    let progress = 0;
+
+    // Set up the interval to update the progress bar
+    const timer = setInterval(() => {
+        // Increase the progress by the step
+        progress += step;
+
+        // Update the progress bar value, ensuring it doesn't exceed 100%
+        progressBar.value = Math.min(progress, 100);
+
+        // If the progress reaches 100%, stop the timer
+        if (progress >= 100) clearInterval(timer);
+    }, interval);
+    document.title = "Successful Download";
+    document.getElementById('success-message').style.display = 'block';
+	document.getElementById('spinner').style.opacity = 0;
+	document.getElementById('loading-message').style.opacity = 0;
+}        
+
+        
         checkVideoStatus();
+        progressBarUpdate({{ s }});
+        
     </script>
 </body>
 </html>
