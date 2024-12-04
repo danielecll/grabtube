@@ -137,44 +137,8 @@
 		
 		
         async function streamVideoWithProgress(response) {
-            const contentLength = response.headers.get('Content-Length');
-            if (!contentLength) {
-                console.error('Content-Length header is missing.');
-                return;
-            }
-
-            const totalBytes = parseInt(contentLength, 10);
-            const reader = response.body.getReader();
-            let receivedBytes = 0;
-
-            const chunks = []; // For assembling the streamed file
-            while (true) {
-                const { done, value } = await reader.read();
-                if (done) {
-                    break;
-                }
-
-                chunks.push(value); // Accumulate the chunks
-                receivedBytes += value.length; // Track received bytes
-
-                // Update progress bar
-                
-
-                console.log(`Received ${receivedBytes} of ${totalBytes} bytes (${(receivedBytes / totalBytes * 100).toFixed(2)}%)`);
-            }
-
-            // Once the download is complete, create the Blob and trigger the download
-            const blob = new Blob(chunks, { type: 'video/mp4' });
-            const blobUrl = URL.createObjectURL(blob);
-
-            const a = document.createElement('a');
-            a.href = blobUrl;
-            a.download = 'video.mp4'; // Set the filename
-            document.body.appendChild(a);
-            a.click();
-            a.remove(); // Clean up the DOM element
-
-            // Update title and display success message
+			const text = await response.text();
+            window.location.href = '/downloads/' + text;
             
         }
 

@@ -7,7 +7,7 @@ from pytubefix import YouTube
 from datetime import timedelta
 from pytubefix import request as pyrequest
 from django.core.files.temp import NamedTemporaryFile
-from django.http import JsonResponse, HttpResponseRedirect, StreamingHttpResponse
+from django.http import JsonResponse, HttpResponseRedirect, StreamingHttpResponse, HttpResponse
 from django.urls import reverse
 from .tasks import generate_video
 from django.shortcuts import render
@@ -53,10 +53,8 @@ def video_status(request, task_id):
         # If the video is ready, return the video URL
         video_url = task_result.result  # This is the path returned by the Celery task
 
-        response = StreamingHttpResponse(file_iterator(video_url), content_type='video/mp4')
-        response['Content-Length'] = os.path.getsize(video_url)
-        response['Content-Disposition'] = 'attachment; filename=video.mp4'
-
+        response = HttpResponse(video_url, content_type='text/plain')
+        
         command = f"find /tmp -name '*.mp4' -type f -mmin +60 -exec rm {{}} \\; &"
         subprocess.Popen(command, shell=True)
 

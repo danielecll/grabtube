@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.error import HTTPError
 import time
 import logging
-
+import os
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +33,7 @@ def generate_video(v, a, s, timeout=500, max_retries=30):
 
     
     
-    return newfile.name  # or however you want to return the output
+    return os.path.basename(newfile.name)  # or however you want to return the output
 
 def download(url, suffix=".mp4", timeout=30, max_retries=30):
     
