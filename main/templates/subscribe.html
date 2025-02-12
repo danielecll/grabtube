@@ -155,7 +155,11 @@
                     <li>Download videos in 360p, 720p, 1080p AND 4K</li>
                     <li>No ads on site</li>
                 </ul>
-                <a style="background:rgba(0,212,255,1)" href="{% url 'subscribe' 'monthly' %}">Subscribe Now</a>
+                {% if user.is_authenticated %}
+                <a style="background:rgba(0,212,255,1)" href="/subscribe/monthly/">Subscribe Now</a>
+                {% else %}
+		<a style="background:rgba(0,212,255,1)" href="/register/">Subscribe Now</a>
+                {% endif %}
             </div>
 
             <!-- Premium Yearly Plan -->
@@ -166,7 +170,11 @@
                     <li>Download videos in 360p, 720p, 1080p AND 4K</li>
                     <li>No ads on site</li>
                 </ul>
-                <a style="background: rgba(0,212,255,1)" href="{% url 'subscribe' 'yearly' %}">Subscribe Now</a>
+                {% if user.is_authenticated %}
+                <a style="background:rgba(0,212,255,1)" href="/subscribe/yearly/">Subscribe Now</a>
+                {% else %}
+                <a style="background:rgba(0,212,255,1)" href="/register/">Subscribe Now</a>
+                {% endif %}
 
             </div>
         </div>
