@@ -1,0 +1,252 @@
+﻿{% load static %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,500,700&display=swap">
+<style>
+    .input-gif {
+        height: 50px;
+    }
+
+    body {
+        scrollbar-gutter: stable;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: linear-gradient(90deg, #FF6F20, #D50000);
+        font-family: Poppins, sans-serif;
+        padding-bottom: 800px;
+    }
+
+    .header {
+        position: fixed;
+        width: 100%;
+        background-color: #F0F0F0;
+        z-index: 1000;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .headerlink {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: #2c2c2c;
+    }
+
+    .logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .header h2,
+    .header h4 {
+        margin: 0;
+        color: #2c2c2c;
+    }
+
+    .button-container {
+        display: flex;
+        gap: 20px;
+    }
+    .btn {
+        
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+    .btn-l {
+        border: 2px solid #cd5200;
+        color: white;
+        background-color: #ff6600;
+    }
+        .btn-l:hover {
+            background-color: #cd5200;
+            color: #fff;
+        }
+
+    .header img {
+        vertical-align: middle;
+    }
+
+    /* Adjust the language picker styling */
+    .languagepicker {
+        top: 15px;
+        position: absolute;
+        right: 40%; /* Aligns the language picker to the right side */
+        background-color: #FFF;
+        padding: 0;
+        height: 40px; /* Only the first item is visible by default */
+        overflow: hidden; /* Hides the rest of the list */
+        transition: height 0.3s ease;
+        vertical-align: top;
+    }
+
+
+        .languagepicker a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        .languagepicker:hover {
+            transform: translateY(0);
+            right: calc(40% - 17px);
+            height: 300px; /* Expands to show more items on hover */
+            overflow-y: scroll; /* Always show scrollbar on hover */
+        }
+
+        .languagepicker li {
+            display: block;
+            background: transparent;
+            padding: 0 20px;
+            line-height: 40px;
+            border-top: 1px solid #EEE;
+        }
+
+            .languagepicker li:hover {
+                background-color: #EEE;
+            }
+
+        .languagepicker a:first-child li {
+            border: none;
+            background: transparent;
+        }
+
+        .languagepicker li img {
+            margin-right: 15px;
+        }
+
+    .roundborders {
+        border-radius: 5px;
+    }
+
+</style>
+<div class="header">
+    <a class="headerlink" href="/">
+        <img class="logo" src="{% static 'logo.png' %}" alt="Logo">
+        <div>
+            <h2>Free YouTube Downloader</h2>
+            <h4>Download YouTube videos fast & easy</h4>
+        </div>
+        <img src="{% static 'cat.gif' %}" class="input-gif" alt="GIF">
+    </a>
+
+
+    <ul class="languagepicker roundborders large" id="par">
+        <a href="/?q=en" id="en">
+        <li><img src="https://flagsapi.com/GB/flat/32.png" />English</li>
+        </a>
+        <a href="/?q=de" id="de">
+        <li><img src="https://flagsapi.com/DE/flat/32.png" />Deutsch</li>
+        </a>
+        <a href="/?q=fr" id="fr">
+        <li><img src="https://flagsapi.com/FR/flat/32.png" />Français</li>
+        </a>
+        <a href="/?q=es" id="es">
+        <li><img src="https://flagsapi.com/ES/flat/32.png" />Español</li>
+        </a>
+        <a href="/?q=it" id="it">
+        <li><img src="https://flagsapi.com/IT/flat/32.png" />Italiano</li>
+        </a>
+        <a href="/?q=zh" id="zh">
+        <li><img src="https://flagsapi.com/CN/flat/32.png" />中文 (Chinese)</li>
+        </a>
+        <a href="/?q=ja" id="ja">
+        <li><img src="https://flagsapi.com/JP/flat/32.png" />日本語 (Japanese)</li>
+        </a>
+        <a href="/?q=ko" id="ko">
+        <li><img src="https://flagsapi.com/KR/flat/32.png" />한국어 (Korean)</li>
+        </a>
+        <a href="/?q=pt" id="pt">
+        <li><img src="https://flagsapi.com/PT/flat/32.png" />Português</li>
+        </a>
+        <a href="/?q=nl" id="nl">
+        <li><img src="https://flagsapi.com/NL/flat/32.png" />Nederlands</li>
+        </a>
+        <a href="/?q=ru" id="ru">
+        <li><img src="https://flagsapi.com/RU/flat/32.png" />Русский (Russian)</li>
+        </a>
+        <a href="/?q=ar" id="ar">
+        <li><img src="https://flagsapi.com/SA/flat/32.png" />العربية (Arabic)</li>
+        </a>
+        <a href="/?q=hi" id="hi">
+        <li><img src="https://flagsapi.com/IN/flat/32.png" />हिन्दी (Hindi)</li>
+        </a>
+        <a href="/?q=ur" id="ur">
+        <li><img src="https://flagsapi.com/PK/flat/32.png" />اردو (Urdu)</li>
+        </a>
+        <a href="/?q=bn" id="bn">
+        <li><img src="https://flagsapi.com/BD/flat/32.png" />বাংলা (Bengali)</li>
+        </a>
+        <a href="/?q=tr" id="tr">
+        <li><img src="https://flagsapi.com/TR/flat/32.png" />Türkçe (Turkish)</li>
+        </a>
+        <a href="/?q=vi" id="vi">
+        <li><img src="https://flagsapi.com/VN/flat/32.png" />Tiếng Việt</li>
+        </a>
+        <a href="/?q=th" id="th">
+        <li><img src="https://flagsapi.com/TH/flat/32.png" />ภาษาไทย (Thai)</li>
+        </a>
+        <a href="/?q=fa" id="fa">
+        <li><img src="https://flagsapi.com/IR/flat/32.png" />فارسی (Persian)</li>
+        </a>
+        <a href="/?q=pl" id="pl">
+        <li><img src="https://flagsapi.com/PL/flat/32.png" />Polski</li>
+        </a>
+        <a href="/?q=sv" id="sv">
+        <li><img src="https://flagsapi.com/SE/flat/32.png" />Svenska</li>
+        </a>
+        <a href="/?q=no" id="no">
+        <li><img src="https://flagsapi.com/NO/flat/32.png" />Norsk</li>
+        </a>
+        <a href="/?q=da" id="da">
+        <li><img src="https://flagsapi.com/DK/flat/32.png" />Dansk</li>
+        </a>
+        <a href="/?q=fi" id="fi">
+        <li><img src="https://flagsapi.com/FI/flat/32.png" />Suomi</li>
+        </a>
+        <a href="/?q=cs" id="cs">
+        <li><img src="https://flagsapi.com/CZ/flat/32.png" />Čeština</li>
+        </a>
+        <a href="/?q=gr" id="gr">
+        <li><img src="https://flagsapi.com/GR/flat/32.png" />Ελληνικά (Greek)</li>
+        </a>
+        <a href="/?q=he" id="he">
+        <li><img src="https://flagsapi.com/IL/flat/32.png" />עברית (Hebrew)</li>
+        </a>
+        <a href="/?q=ms" id="ms">
+        <li><img src="https://flagsapi.com/MY/flat/32.png" />Bahasa Melayu</li>
+        </a>
+        <a href="/?q=tl" id="tl">
+        <li><img src="https://flagsapi.com/PH/flat/32.png" />Filipino</li>
+        </a>
+    </ul>
+
+    <!-- Authentication and Subscription Links -->
+    <div class="header-links">
+        {% if user.is_authenticated %}
+        <a class="btn btn-l" href="{% url 'logout' %}">Logout</a>
+
+        {% if user.is_subscribed %}
+        <a style="margin-left:10px; margin-right: 50px;" class="btn btn-l" href="https://billing.stripe.com/p/login/test_7sIg2WbiogO13oAdQQ">Manage Subscription</a>
+        {% else %}
+        <a style="margin-left:10px;" class="btn btn-l" href="{% url 'subscribe' 'monthly' %}">Subscribe ($4.99/mo)</a>
+        <a style="margin-right: 40px; margin-left:10px;" class="btn btn-l" href="{% url 'subscribe' 'yearly' %}">Subscribe ($42.99/yr)</a>
+        {% endif %}
+        {% else %}
+        <a class="btn btn-l" href="{% url 'login' %}">Login</a>
+        <a style="margin-right: 80px;" class="btn btn-l" href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </div>
+</div>

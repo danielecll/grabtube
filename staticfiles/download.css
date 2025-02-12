@@ -1,0 +1,100 @@
+
+body {
+    scrollbar-gutter: stable;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(90deg, #FF6F20, #D50000);
+    font-family: Poppins, sans-serif;
+    padding-bottom: 5000px;
+}
+.para {
+    text-align: left;
+    color: black;
+    font-family: 'Poppins', sans-serif;
+    text-align: left;
+    width: 1025px;
+    margin: 20px auto;
+    font-size: 20px;
+    background: #FAFAFA;
+    padding: 20px; /* Padding for better spacing */
+    border-radius: 8px; /* Rounded corners for a softer look */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.res{
+    text-align: left;
+    width: 100%;
+}
+
+.download-btn {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(90deg, #FF6F20, #D50000); /* Dark Red */
+    color: white;
+    height: 21px;
+    padding: 13px 50px; /* Increased padding for more width */
+    border-radius: 35px; /* Increased roundness */
+    border: 0px solid #fc1d00; /* Orange-red border */
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 18px; /* Slightly larger text */
+    position: relative;
+    box-shadow: 0 0 0px rgba(255, 69, 0, 0); /* No shadow initially */
+    transition: background-color 0.4s, transform 0.4s, box-shadow 0.4s, color 0.4s;
+    width: 350px; /* Custom width */
+    margin-top: 25px;
+    justify-content: center; /* Center the content */
+}
+
+    .download-btn:hover {
+        transform: scale(103%, 103%); /* Slight lift */
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.7); /* Orange-red glowing shadow */
+    }
+
+
+.unavailable-btn {
+    text-align: left;
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(100, 100, 100, 1); /* Dark Red */
+    color: white;
+    height: 21px;
+    padding: 13px 50px; /* Increased padding for more width */
+    border-radius: 35px; /* Increased roundness */
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 18px; /* Slightly larger text */
+    position: relative;
+    width: 350px; /* Custom width */
+    margin-top: 25px;
+    justify-content: center; /* Center the content */
+}
+
+.download {
+    column-gap: 50px;
+    margin-left: -35px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    list-style: none;
+}
+
+.video-info {
+    margin-left: 50px;
+    margin-right: 50px;
+    display: flex;
+    gap: 40px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.thumbnail {
+    border: 3px solid black;
+    width: 400px;
+    height: 225px;
+    object-fit: cover;
+    
+}

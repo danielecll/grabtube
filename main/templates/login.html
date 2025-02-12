@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'favico.ico' %}">
+    <link rel="stylesheet" href="{% static 'auth.css' %}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2>Welcome Back</h2>
+            <form method="post">
+                {% csrf_token %}
+                {% if wrong %}
+                <a>The email or password you entered are incorrect, check your credentials or alternatively </a>
+                <a href="/password_reset/">reset your password</a>
+                {% endif %}
+                <input type="text" name="email" placeholder="Email" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+            <a href="/password_reset/">Forgot your password?</a>
+        </div>
+    </div>
+</body>
+</html>

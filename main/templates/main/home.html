@@ -1,0 +1,201 @@
+{% load static %}
+
+<html>
+<head>
+    <title>Free YouTube Downloader</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'favico.ico' %}">
+    <link rel="stylesheet" href="{% static 'home.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    {% include 'header.html' %}
+
+    <div class="container">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="input-group">
+                <label for="url"></label>
+                <input type="text" id="url" name="url" style="class=" input-field" placeholder="{{ content.placeholder }}">
+
+                {{ form.fformat }}
+            </div>
+            <button class="download-btn" type="submit">Download</button>
+        </form>
+    </div>
+
+
+
+    <div class="para">
+        <h5 style="text-align: left; margin-bottom: 0px;">{{ content.description }}</h5>
+
+        <div style="display: flex; justify-content: center; max-width: 1150px; margin: 20px auto; gap: 40px; ">
+            <div class="list-section">
+                <h5>{{ content.howto }}</h5>
+                <div class="list-wrapper">
+                    <ul style="text-align: left; max-width: 1200px; margin: 20px auto; font-size: 15px;">
+                        <li><strong>{{ content.h1 }}</strong>{{ content.h11 }}</li>
+                        <li><strong>{{ content.h2 }}</strong>{{ content.h22 }}</li>
+                        <li><strong>{{ content.h3 }}</strong>{{ content.h33 }}</li>
+                        <li><strong>{{ content.h4 }}</strong>{{ content.h44 }}</li>
+
+                    </ul>
+                </div>
+
+            </div>
+            <div class="list-section">
+                <h5>{{ content.features }}</h5>
+                <div class="list-wrapper">
+                    <ul style="text-align: left; max-width: 1200px; margin: 20px auto; font-size: 15px;">
+                        <li><strong>{{ content.f1 }}</strong>{{ content.f11 }}</li>
+                        <li><strong>{{ content.f2 }}</strong>{{ content.f22 }}</li>
+                        <li><strong>{{ content.f3 }}</strong>{{ content.f33 }}</li>
+                        <li><strong>{{ content.f4 }}</strong>{{ content.f44 }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="feature-list-container">
+        <!-- Feature 1: Download in 480p, 720p, 1080p, and 4K -->
+        <div class="feature-item">
+            <i class="fas fa-video"></i>
+            <h4>{{ content.d1 }}</h4>
+            <p>{{ content.d11 }}</p>
+        </div>
+
+        <!-- Feature 2: Audio Formats M4A and WEBA -->
+        <div class="feature-item">
+            <i class="fas fa-music"></i>
+            <h4>{{ content.d2 }}</h4>
+            <p>{{ content.d22 }}</p>
+        </div>
+
+        <!-- Feature 3: Fast Download Speed -->
+        <div class="feature-item">
+            <i class="fas fa-bolt"></i>
+            <h4>{{ content.d3 }}</h4>
+            <p>{{ content.d33 }}</p>
+        </div>
+
+        <!-- Feature 4: Easy and Simple to Use -->
+        <div class="feature-item">
+            <i class="fas fa-thumbs-up"></i>
+            <h4>{{ content.d4 }}</h4>
+            <p>{{ content.d44 }}</p>
+        </div>
+
+        <!-- Feature 5: No Sign-Up Required -->
+        <div class="feature-item">
+            <i class="fas fa-user-slash"></i>
+            <h4>{{ content.d5 }}</h4>
+            <p>{{ content.d55 }}</p>
+        </div>
+
+        <!-- Feature 6: Unlimited Downloads -->
+        <div class="feature-item">
+            <i class="fas fa-infinity"></i>
+            <h4>{{ content.d6 }}</h4>
+            <p>{{ content.d66 }}</p>
+        </div>
+    </div>
+    <div class="faq-container">
+        <h2>{{ content.faq }}</h2>
+
+        <div class="faq-item">
+            <h4>{{ content.a1 }}</h4>
+            <div class="faq-answer" id="answer-1">
+                <p>{{ content.a11 }}</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h4>{{ content.a2 }}</h4>
+            <div class="faq-answer" id="answer-2">
+                <p>{{ content.a22 }}</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h4>{{ content.a3 }}</h4>
+            <div class="faq-answer" id="answer-3">
+                <p>{{ content.a33 }}</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h4>{{ content.a4 }}</h4>
+            <div class="faq-answer" id="answer-4">
+                <p>{{ content.a44 }}</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h4>{{ content.a5 }}</h4>
+            <div class="faq-answer" id="answer-5">
+                <p>{{ content.a55 }}</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h4>{{ content.a6}}</h4>
+            <div class="faq-answer" id="answer-6">
+                <p>{{ content.a66 }}</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h4>{{ content.a7 }}</h4>
+            <div class="faq-answer" id="answer-7">
+                <p>{{ content.a77 }}</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h4>{{ content.a8 }}</h4>
+            <div class="faq-answer" id="answer-8">
+                <p>{{ content.a88 }}</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h4>{{ content.a9 }}</h4>
+            <div class="faq-answer" id="answer-9">
+                <p>{{ content.a99 }}</p>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <h4>{{ content.a10 }}</h4>
+            <div class="faq-answer" id="answer-10">
+                <p>{{ content.a1010 }}</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const languagePicker = document.querySelector('.languagepicker');
+
+        // Reset scroll position when hover ends
+        languagePicker.addEventListener('mouseleave', () => {
+            languagePicker.scrollTop = 0;
+        });
+
+        var elem = document.getElementById('{{ lang }}');
+
+        var parent = document.getElementById('par');
+        var firstChild = parent.firstChild; // Get the first child of the parent
+
+        // Move child1 to the start
+        parent.insertBefore(elem, firstChild);
+    </script>
+
+</body>
+
+
+</html>
+
+

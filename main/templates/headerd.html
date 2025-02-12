@@ -1,0 +1,155 @@
+{% load static %}
+
+<style>
+    .input-gif {
+        height: 50px;
+    }
+    body {
+        scrollbar-gutter: stable;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        background: linear-gradient(90deg, #FF6F20, #D50000);
+        font-family: Poppins, sans-serif;
+        padding-bottom: 5000px;
+    }
+
+    .headerlink {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Poppins', sans-serif;
+        color: #2c2c2c;
+        text-decoration: none;
+    }
+
+    .header {
+        position: fixed;
+        width: 100%;
+        background-color: #F0F0F0;
+        z-index: 1000;
+        top: 0px;
+        left: 0px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Poppins', sans-serif;
+        color: #2c2c2c;
+        padding-bottom: 20px;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .logo {
+        width: 80px;
+        height: 80px;
+        padding-top: 10px;
+        padding-left: 30px;
+        margin-top: 0px;
+    }
+
+    .header h2 {
+        background: #2c2c2c;
+        background-clip: text;
+    }
+
+    .header h4 {
+        background: #2c2c2c;
+        margin-top: -30px;
+        background-clip: text;
+    }
+
+    .header img {
+        vertical-align: middle;
+    }
+
+    /* Adjust the language picker styling */
+    .languagepicker {
+        position: absolute;
+        right: 100px; /* Aligns the language picker to the right side */
+        background-color: #FFF;
+        padding: 0;
+        top: 20px;
+        height: 40px; /* Only the first item is visible by default */
+        overflow: hidden; /* Hides the rest of the list */
+        transition: height 0.3s ease;
+        vertical-align: top;
+    }
+
+
+        .languagepicker a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        .languagepicker li {
+            display: block;
+            background: transparent;
+            padding: 0 20px;
+            line-height: 40px;
+            border-top: 1px solid #EEE;
+        }
+
+            .languagepicker li:hover {
+                background-color: #EEE;
+            }
+
+        .languagepicker a:first-child li {
+            border: none;
+            background: transparent;
+        }
+
+        .languagepicker li img {
+            margin-right: 15px;
+        }
+
+    .roundborders {
+        border-radius: 5px;
+    }
+
+</style>
+
+<div class="header">
+    <a class="headerlink" href="/">
+        <img class="logo" src="{% static 'logo.png' %}">
+
+        <div>
+            <h2>Free YouTube Downloader</h2>
+            <h4>Download YouTube videos fast&easy</h4>
+        </div>
+        <img src="{% static 'cat.gif' %}" class="input-gif" alt="GIF">
+
+    </a>
+    <ul class="languagepicker roundborders large" id="par">
+        <li>
+            <img id="img" />{{content.lang}}
+        </li>
+        </a>
+    </ul>
+</div>
+<script>
+    window.onload = function () {
+        // Get the image element by its ID
+        const urlParams = new URLSearchParams(window.location.search);
+        let paramValue = "";
+        const d = document.getElementById('img');
+
+        if (!urlParams.has("q") || urlParams.get("q") === "en" ){
+            paramValue = "";
+            d.src = "https://flagsapi.com/GB/flat/32.png";
+        }
+        else {
+            paramValue = urlParams.get('q');
+            
+            let s = "";
+            d.src = s.concat("https://flagsapi.com/", paramValue.toUpperCase(), "/flat/32.png")
+        }
+        // Retrieve a specific parameter, e.g., 'param'
+        
+
+        
+
+        ;
+    };
+    
+</script>

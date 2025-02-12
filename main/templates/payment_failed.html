@@ -1,0 +1,94 @@
+<div class="payment-status-container">
+    <div class="status-message error">
+        <h1>Payment Failed</h1>
+        <p>Unfortunately, your payment couldn't be processed. Please try again later or contact support.</p>
+    </div>
+    <div class="status-buttons">
+        <a href="/" class="btn btn-primary">Go to Home</a>
+    </div>
+</div>
+
+<style>
+    /* Payment Status Container */
+    .payment-status-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+        padding: 20px;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Success Message */
+    .status-message.success {
+        background-color: #d4edda; /* Light green background for success */
+        color: #155724; /* Dark green text */
+        border: 1px solid #c3e6cb; /* Border with a lighter green */
+        border-radius: 5px;
+        padding: 30px;
+        text-align: center;
+    }
+
+        .status-message.success h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .status-message.success p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+    /* Error Message */
+    .status-message.error {
+        background-color: #f8d7da; /* Light red background for errors */
+        color: #721c24; /* Dark red text */
+        border: 1px solid #f5c6cb; /* Lighter red border */
+        border-radius: 5px;
+        padding: 30px;
+        text-align: center;
+    }
+
+        .status-message.error h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .status-message.error p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+    /* Buttons */
+    .status-buttons a {
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        margin-top: 20px;
+        font-size: 1.1rem;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        border: 1px solid #007bff;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+    .btn-warning {
+        background-color: #ffc107;
+        color: black;
+        border: 1px solid #ffc107;
+    }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+        }
+
+</style>

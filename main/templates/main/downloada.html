@@ -1,0 +1,74 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="{% static 'favico.ico' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Video</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'download.css' %}">
+</head>
+<body>
+    {% include 'headerd.html' %}
+
+    <div class="para" style="margin-top: 150px;">
+        <h1 style="text-align: center; margin-top: 0px;">Download Your Video</h1>
+
+        <!-- Video information section -->
+        <div class="video-info">
+            <img class="thumbnail" src="{{ thumbnail }}">
+            <div class="video-content">
+                <h3> {{ title }} </h3>
+                <p>Channel: {{ channel }}<br>Duration: {{ length }}</p>
+            </div>
+
+        </div>
+
+        <!-- Download button -->
+        <ul class="download">
+            {% for key, value in url.items %}
+            {% if value.0 != "U" %}
+            {% if value.2 != "d" %}
+
+            <li class="row">
+
+                <a href="{{value.0}}" id="{{key}}" class="download-btn">
+                    <p class="res">{{key}}</p>
+                    <p style="text-align: center;">{{content.dwn}}</p>
+                </a>
+            </li>
+            {% else %}
+            <li class="row">
+                <a href="{{value.0}}" id="{{key}}" class="download-btn">
+                    <p class="res">{{key}}</p>
+                    <p style="text-align: center;">{{content.dwn}}</p>
+                </a>
+            </li>
+            {% endif %}
+            {% else %}
+            <li class="row">
+                <a id="{{key}}" class="unavailable-btn">
+                    <p class="res">{{key}}</p>
+                    <p style="text-align: center;">{{content.un}}</p>
+                </a>
+            </li>
+            {% endif %}
+            {% endfor %}
+        </ul>
+
+
+    </div>
+    <div class="para">
+        <h5 style="text-align: left; margin-top: 0px; margin-bottom: 0px;">{{ content.dsc }}</h5>
+    </div>
+    <script>
+        function FFMPEG(v, a) { window.location.href = `/sf/?v=${encodeURIComponent(v)}&a=${encodeURIComponent(a)}`; }
+    </script>
+</body>
+</html>
+
+
