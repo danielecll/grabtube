@@ -20,8 +20,6 @@ import json
 t = "/home/ubuntu/grabtube/tokens/tokens.json"
 
 proxies = {
-    "http": "http://14a12592ef281:927dad4b03@88.209.235.192:12323",
-    "https": "http://14a76fc04a161:f1303164c3@88.209.235.192:12323"
 }
 
 
